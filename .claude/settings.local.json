@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(. /Users/diegosorace/.espressif/v5.5.2/esp-idf/export.sh)",
+      "Bash(idf.py build:*)",
+      "Bash(. $HOME/.espressif/v5.5.2/esp-idf/export.sh)"
+    ]
+  }
+}

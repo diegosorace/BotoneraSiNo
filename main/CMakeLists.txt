@@ -1,0 +1,11 @@
+idf_component_register(
+    SRCS
+        "botonera_main.c"
+        "dfplayer.c"
+        "button_handler.c"
+    INCLUDE_DIRS
+        "."
+    REQUIRES
+        driver
+        nvs_flash
+)
