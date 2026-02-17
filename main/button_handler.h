@@ -1,5 +1,5 @@
 /*
- * Button Handler with GPIO Interrupts and Debouncing
+ * Button Handler - Polling mode with debouncing
  */
 
 #ifndef BUTTON_HANDLER_H
@@ -8,9 +8,9 @@
 #include "esp_err.h"
 #include "driver/gpio.h"
 
-// Pines de los botones (cambiados temporalmente para prueba)
-#define BUTTON_SI_PIN           GPIO_NUM_5
-#define BUTTON_NO_PIN           GPIO_NUM_6
+// Pines de los botones
+#define BUTTON_SI_PIN           GPIO_NUM_10
+#define BUTTON_NO_PIN           GPIO_NUM_9
 
 // Eventos de botones
 typedef enum {
@@ -24,8 +24,8 @@ typedef void (*button_callback_t)(button_event_t event);
 /**
  * @brief Inicializar el manejador de botones
  *
- * Configura GPIO con pull-up interno, interrupciones en flanco de bajada,
- * y crea una tarea FreeRTOS para procesar eventos con debouncing.
+ * Configura GPIOs con pull-up interno y crea una tarea
+ * FreeRTOS que lee los botones por polling con debouncing.
  *
  * @param callback Función a llamar cuando se presiona un botón
  * @return ESP_OK si la inicialización es exitosa

@@ -26,7 +26,7 @@
 
 // Pistas de audio
 #define TRACK_SI                   1    // 0001.mp3 - Audio "sii"
-#define TRACK_NO                   4    // 0004.mp3 - Audio "noo"
+#define TRACK_NO                   2    // 0002.mp3 - Audio "noo"
 
 /**
  * @brief Inicializar el módulo DFPlayer Mini

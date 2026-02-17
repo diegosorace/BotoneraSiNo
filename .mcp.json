@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dfplayer-sd-tools": {
+      "command": "python3",
+      "args": ["/Users/diegosorace/BotoneraSiNo/mcp_sd_tools/server.py"]
+    }
+  }
+}
