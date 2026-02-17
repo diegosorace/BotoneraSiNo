@@ -168,7 +168,6 @@ BotoneraSiNo/
 ├── CMakeLists.txt              # Build config ESP-IDF
 ├── README.md                   # Este archivo
 ├── .gitignore
-├── .mcp.json                   # Config MCP server para SD card
 ├── main/
 │   ├── CMakeLists.txt          # Registro de componentes
 │   ├── botonera_main.c         # App principal, callback de botones
@@ -176,8 +175,6 @@ BotoneraSiNo/
 │   ├── button_handler.h        # Pines, eventos, callback type
 │   ├── dfplayer.c              # Driver UART para DFPlayer
 │   └── dfplayer.h              # Comandos, config, tracks
-└── mcp_sd_tools/
-    └── server.py               # MCP server para gestionar SD card
 ```
 
 ## Preparacion de la Tarjeta SD
@@ -218,17 +215,9 @@ ffmpeg -y -i input.mp3 \
   output.mp3
 ```
 
-### MCP Server incluido
+### MCP Server para Claude Code
 
-El proyecto incluye un MCP server (`mcp_sd_tools/server.py`) que permite gestionar la SD card directamente desde Claude Code:
-
-- `find_sd_card` - Detectar volumenes externos montados
-- `list_sd_files` - Listar archivos en la SD
-- `get_audio_info` - Verificar formato de un MP3 con ffprobe
-- `reencode_for_dfplayer` - Re-encodear MP3 con parametros compatibles
-- `copy_to_sd` - Copiar archivo a la SD
-- `delete_file` - Eliminar archivo de la SD
-- `eject_sd` - Expulsar SD de forma segura
+Hay un MCP server global en `~/.claude/mcp-servers/dfplayer-sd-tools/` que permite gestionar la SD card directamente desde Claude Code (find, list, reencode, copy, delete, eject).
 
 ## Compilacion y Flasheo
 
